@@ -1,0 +1,7 @@
+{
+  "name": "Fire Alert - Weather Monitor",
+  "description": "Sistema de monitoramento meteorológico para Teixeira de Freitas-BA com integração de IA para alertas de segurança em equipamentos florestais via WhatsApp.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
