@@ -1,0 +1,29 @@
+name: Fire Alert Automation
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-fire-alert:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Executar Fire Alert
+        run: npm run start
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WAZAPI_TOKEN: ${{ secrets.WAZAPI_TOKEN }}
+          DEST_NUMBER: ${{ secrets.DEST_NUMBER }}
